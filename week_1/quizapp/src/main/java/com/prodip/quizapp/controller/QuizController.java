@@ -2,7 +2,9 @@ package com.prodip.quizapp.controller;
 
 import com.prodip.quizapp.model.Question;
 import com.prodip.quizapp.model.QuestionWrapper;
+import com.prodip.quizapp.model.Response;
 import com.prodip.quizapp.service.QuizService;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -32,5 +34,11 @@ public class QuizController {
         return quizService.getQuizQuestions(id);
 
     }
+
+    @PostMapping("submit/{id}")
+    public ResponseEntity<Integer> submitQuiz(@PathVariable Integer id, @RequestBody List<Response> responses){
+        return quizService.calculateResult(id, responses);
+    }
+
 
 }
